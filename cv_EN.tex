@@ -1,251 +1,333 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% "ModernCV" CV and Cover Letter
-% LaTeX Template
-% Version 1.11 (19/6/14)
+%% start of file `template.tex'.
+%% Copyright 2006-2015 Xavier Danaux (xdanaux@gmail.com), 2020-2026 moderncv maintainers (github.com/moderncv).
 %
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
-%
-% Original author:
-% Xavier Danaux (xdanaux@gmail.com)
-%
-% License:
-% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
-%
-% Important note:
-% This template requires the moderncv.cls and .sty files to be in the same 
-% directory as this .tex file. These files provide the resume style and themes 
-% used for structuring the document.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%----------------------------------------------------------------------------------------
-%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
-%----------------------------------------------------------------------------------------
-
-\documentclass[10pt,a4paper,sans]{moderncv} % Font sizes: 10, 11, or 12; paper sizes: a4paper, letterpaper, a5paper, legalpaper, executivepaper or landscape; font families: sans or roman
-
-\moderncvstyle{classic} % CV theme - options include: 'casual' (default), 'classic', 'oldstyle' and 'banking'
-\moderncvcolor{green} % CV color - options include: 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
 
 
-\usepackage{lipsum} % Used for inserting dummy 'Lorem ipsum' text into the template
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
 
-\usepackage[scale=0.75]{geometry} % Reduce document margins
-%\setlength{\hintscolumnwidth}{3cm} % Uncomment to change the width of the dates column
-%\setlength{\makecvtitlenamewidth}{10cm} % For the 'classic' style, uncomment to adjust the width of the space allocated to your name
+\moderncvcolor{mint}                           % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'; for contemporary style use 'cerulean'
+% moderncv themes
+\moderncvstyle[]{classic}                     % style options are 'casual' (default), 'classic', 'banking', 'oldstyle', 'fancy' and 'contemporary'
+ % the 'contemporary' style optionally takes the `qr` (default) or `noqr` options
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+%\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
 
-\usepackage[utf8]{inputenc}
+% adjust the page margins
+\usepackage[hmargin=0.5in,vmargin=20pt]{geometry}                  % the 'contemporary' style looks better with reduced margins; uncomment the line below for increased margin
+%\usepackage[scale=0.75]{geometry}
+%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+%\setlength{\listitemsymbolspace}{10pt}            % set custom spacing between list symbol and text item (influences \cvlistitem and \cvlistdoubleitem)
 
-%----------------------------------------------------------------------------------------
-%	NAME AND CONTACT INFORMATION SECTION
-%----------------------------------------------------------------------------------------
+% the 'contemporary' style allows to append additional elements to the head background; uncomment and customize if needed
+%\def\@moderncvheadBackground{
+%}
 
-\firstname{Paloma} % Your first name
-\familyname{de las Cuevas Delgado} % Your last name
+% font loading
+% for luatex and xetex, do not use inputenc and fontenc
+% see https://tex.stackexchange.com/a/496643
+\ifxetexorluatex
+  \usepackage{fontspec}
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+  \setmathfont{Latin Modern Math}
 
-% All information in this block is optional, comment out any lines you don't need
-%\title{Telecommunications Engineer, PhD Student}
-%\address{Avenida Fernando de los Ríos 60, 6ºF}{18006, Granada}
-\mobile{(+34) 686056279}
-%\phone{(000) 111 1112}
-%\fax{(000) 111 1113}
-\email{paloma.cuevas.d@gmail.com}
+  % you may also consider Fira Sans Light for a extra modern look
+  %\setsansfont[ItalicFont={Fira Sans Light Italic},%
+  %           BoldFont={Fira Sans},%
+  %           BoldItalicFont={Fira Sans Italic}]%
+  %           {Fira Sans Light}%
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+% document language
+\usepackage[english]{babel}  % FIXME: using spanish breaks moderncv
+
+% personal data
+\name{Paloma}{de las Cuevas Delgado}
+\title{Senior Software Engineer}                               % optional, remove / comment the line if not wanted
+%\born{25 August 1986}                                 % optional, remove / comment the line if not wanted
+\address{Granada, España}{}{}% optional, remove / comment the line if not wanted; the "postcode city" and "country" arguments can be omitted or provided empty
+\phone[mobile]{+34~686056279}                   % optional, remove / comment the line if not wanted; the optional "type" of the phone can be "mobile" (default), "fixed" or "fax"
+%\phone[fixed]{+2~(345)~678~901}
+%\phone[fax]{+3~(456)~789~012}
+\email{paloma.cuevas.d@gmail.com}                               % optional, remove / comment the line if not wanted
+%\homepage{www.johndoe.com}                         % optional, remove / comment the line if not wanted
+
+% Social icons
 \social[linkedin]{palomacuevasd}                        % optional, remove / comment the line if not wanted
-\social[twitter]{unintendedbear}                             % optional, remove / comment the line if not wanted
-\social[github]{unintendedbear}
-%\homepage{https://github.com/unintendedbear}{https://github.com/unintendedbear} % The first argument is the url for the clickable link, the second argument is the url displayed in the template - this allows special characters to be displayed such as the tilde in this example
-\extrainfo{Place and date of birth: Huelva, 25 August 1986}
-\photo[50pt][0.4pt]{pictures/photo} % The first bracket is the picture height, the second is the thickness of the frame around the picture (0pt for no frame)
-%\quote{"A witty and playful quotation" - John Smith} 
+%\social[xing]{john\_doe}                           % optional, remove / comment the line if not wanted
 
-\makeatletter\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}\makeatother
+\social[github]{unintendedbear}                              % optional, remove / comment the line if not wanted
+%\social[gitlab]{jdoe}                              % optional, remove / comment the line if not wanted
+%\social[codeberg]{jdoe}                            % optional, remove / comment the line if not wanted
+%\social[bitbucket]{jdoe}                           % optional, remove / comment the line if not wanted
+%\social[stackoverflow]{0000000/johndoe}            % optional, remove / comment the line if not wanted
 
-%----------------------------------------------------------------------------------------
+%\social[skype]{jdoe}                               % optional, remove / comment the line if not wanted
+%\social[orcid]{0000-0000-000-000}                  % optional, remove / comment the line if not wanted
+%\social[researchgate]{jdoe}                        % optional, remove / comment the line if not wanted
+%\social[researcherid]{jdoe}                        % optional, remove / comment the line if not wanted
+\social[googlescholar]{P. de las Cuevas}            % optional, remove / comment the line if not wanted
 
+%\social[medium]{jdoe}                            % optional, remove / comment the line if not wanted
+
+%\social[twitter]{ji\_doe}                          % optional, remove / comment the line if not wanted
+%\social[mastodon]{mastodon.social/web/@user}       % optional, remove / comment the line if not wanted
+%\social[telegram]{jdoe}                            % optional, remove / comment the line if not wanted
+%\social[whatsapp]{12345678901}                     % optional, remove / comment the line if not wanted
+%\social[signal]{12345678901}                       % optional, remove / comment the line if not wanted
+%\social[matrix]{@johndoe:matrix.org}               % optional, remove / comment the line if not wanted
+%\social[discord]{jdoe\#0000}                       % optional, remove / comment the line if not wanted
+
+% YouTube links can take several forms, depending on how your account and channel are set up.
+% See https://support.google.com/youtube/answer/6180214 for more information.
+%\social[youtube]{c/jdoeschannel}                   % optional, remove / comment the line if not wanted; Custom URL             - can be shorted by removing 'c/'
+%\social[youtube]{channel/XXXXXX}                   % optional, remove / comment the line if not wanted; Channel URL (ID-based) - can not be shortened
+%\social[youtube]{user/jdoe}                        % optional, remove / comment the line if not wanted; Legacy username URL    - if jdoe is not already claimed by a Custom URL, can be shortened by removing 'user/'
+
+%\social[twitch]{jdoe}                              % optional, remove / comment the line if not wanted
+%\social[tiktok]{jdoe}                              % optional, remove / comment the line if not wanted
+%\social[instagram]{jdoe}                           % optional, remove / comment the line if not wanted
+
+%\social[soundcloud]{jdoe}                          % optional, remove / comment the line if not wanted
+
+%\social[steam]{jdoe}                               % optional, remove / comment the line if not wanted
+%\social[xbox]{jdoe}                                % optional, remove / comment the line if not wanted
+%\social[playstation]{jdoe}                         % optional, remove / comment the line if not wanted
+%\social[battlenet]{jdoe\#0000}                     % optional, remove / comment the line if not wanted
+%\social[arxiv]{doe\_j\_1}                          % optional, remove / comment the line if not wanted
+%\social[inspire]{0000000}                          % optional, remove / comment the line if not wanted
+%\social[simplex]{0000000}                          % optional, remove / comment the line if not wanted
+%\social[threema]{0000000}                          % optional, remove / comment the line if not wanted
+
+
+%\extrainfo{additional information}                 % optional, remove / comment the line if not wanted
+%\photo[64pt][2pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 2pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+%\quote{Some quote}                                 % optional, remove / comment the line if not wanted
+
+% bibliography adjustments (only useful if you make citations in your resume, or print a list of publications using BibTeX)
+%   to show numerical labels in the bibliography (default is to show no labels)
+%\makeatletter\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}\makeatother
+\renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
+%   to redefine the bibliography heading string ("Publications")
+%\renewcommand{\refname}{Articles}
+
+% bibliography with multiple entries
+%\usepackage{multibib}
+%\newcites{book,misc}{{Books},{Others}}
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
 \begin{document}
+%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
+%-----       resume       ---------------------------------------------------------
+\makecvtitle
 
-\makecvtitle % Print the CV title
+\section{Profile}
+Senior Software Engineer building product features end to end, from backend services in Python and Kotlin on AWS to React and React Native interfaces. At Eventbrite, worked on creator payouts and onboarding (KYC, identity verification, payment-option rules), ads, and event-driven data flows, collaborating closely with product to get complex rules right. Comfortable writing technical proposals, mentoring through code review, interviewing candidates, and running what I ship, including on-call.
 
-\section{Objective}
-
-To continue growing as an engineer, exploring new technologies and learning from the teams I work with, while contributing to them with my experience and motivation.
-
-%----------------------------------------------------------------------------------------
-%	WORK EXPERIENCE SECTION
-%----------------------------------------------------------------------------------------
+%\section{Soft skills}
+%Resolute, resourceful, and proactive. I am used to change from one stack to another, depending on where the workload is. I have always been quick when it comes to understand the context of the code when it comes to developing a new feature or fixing a bug. Now I make use of AI to be even more efficient in this regard. I like to be thorough during the code reviews, always making constructive comments.
 
 \section{Experience}
+\cventry{2022--2026}{Senior Software Engineer}{\textsc{Eventbrite}}{Remote, Spain}{}{\begin{itemize}
+\item Contributed to merchant onboarding workflows and built the payment-options section, where country and currency decide how payments are handled, working with product and testing every combination.
+\item Developed a DynamoDB lookup in front of a legacy, unowned Venue service, that was consumed by asynchronous queue-based tracking.
+\item Worked across Python services and contributed to a new Kotlin microservice for Eventbrite Ads.
+\item Contributed to advertising placements across Eventbrite’s consumer website, spanning frontend, backend, and infrastructure changes using React with TypeScript.
+\item Developed features for Eventbrite’s rebranded mobile app using React Native.
+\item Worked with AWS monitoring and alarms, S3, SNS/SQS and Kafka, API Gateway, Lambda, and CI/release workflows.
+\item Wrote runbooks and technical proposals reviewed by multiple teams.
+\item Participated in the on-call rotation, resolving incidents and writing post-mortems.
+\item Guided engineers from other teams through services, including the venue and search services, and onboarded teammates joining mobile.
+\end{itemize}}
+\cventry{2019--2022}{Senior Software Development Engineer}{\textsc{FinancialForce}}{Granada}{}{\begin{itemize}
+\item Developed financial reporting features within a Salesforce application using Lightning Web Components, JavaScript, and TypeScript.
+\item Refined technical requirements, shared knowledge, conducted technical interviews, and helped design candidate assessments; contributed to Diversity \& Inclusion committees.
+\end{itemize}}
+\cventry{2018--2019}{Software Engineer}{\textsc{ELCA}}{Granada}{}{\begin{itemize}
+\item Continued development across SecuTix modules using Java, Hibernate, and Spring MVC, with testing using SoapUI, Selenium, and FitNesse.
+\end{itemize}}
+\cventry{2017--2018}{Software Engineer}{\textsc{Nazaríes IT}}{Granada}{}{\begin{itemize}
+\item Developed a Ruby on Rails backend before joining SecuTix, building Java APIs and JavaScript frontend features for the Tokyo 2020 Olympic Games.
+\end{itemize}}
+\cventry{2012--2015}{Main Researcher}{}{University of Granada}{}{\begin{itemize}
+\item Led the system architecture work package and co-designed the architecture for MUSES, an EU-funded endpoint security research project.
+\item Developed a module to evolve security rules in bring-your-own-device environments, using Java, SQL, Android, and Jenkins.
+\end{itemize}}
 
-%------------------------------------------------
+\section{Education}  % for 'contemporary' style use optional argument for displaying an icon, e.g. \section[\faIcon{graduation-cap}]{Education}
+\cventry{2015--2016}{MS, Teaching Compulsory and Pre-University Secondary Education, Vocational Training and Language Teaching}{Computer Science}{University of Granada}{\textit{9.33/10}}{\textbf{Master thesis} -- A study on the influence of gender factors on student's higher education choice. \textit{9.6/10}}  % Arguments not required can be left empty
+\cventry{2013--2014}{MSc, Computer and Network Engineering}{Upper Technical School of Computer Science and Telecommunications Engineering}{University of Granada}{\textit{9.285/10}}{\textbf{MSc Thesis} -- Applying Soft Computing Techniques to Corporate Mobile Security Systems. \textit{10/10}}  % Arguments not required can be left empty
+%\cventry{2007--2013}{Extra courses}{Home Automation and Environment Intelligence, Perl, Mobile phone platforms for communication and processing, and Computational Engineering.}{Upper Technical School of Computer Science and Telecommunications Engineering}{University of Granada}{}
+\cventry{2004--2012}{BSc, Telecommunications Engineer}{}{University of Granada}{\textit{6.807/10}}{\textbf{BSc Thesis} -- Multiplayer System for Open Environments using 3G smartphones. \textit{10/10}}
 
-\cventry{2019--Present}{Software Development Engineer}{\textsc{FinancialForce}}{Granada}{}{
-	Lightning Web Components developer inside of a Salesforce Application for the Reporting \& Analytics area. Inside my team, I work well along with others and this results in lesser time to finish the tasks we are given. Recently I had the chance of working in the evolution of the product I was working, learning a lot from the Research team, and transferring the knowledge to the rest of the teams, guiding and helping them with the refinement of the epics. I have been also expanding my knowledge by helping with technical/behavioural interviews, and joining the technical tests and Diversity \& Inclusion committees.
-}
+%\section{Master thesis}
+%\cvitem{title}{\emph{Title}}
+%\cvitem{supervisors}{Supervisors}
+%\cvitem{description}{Short thesis abstract}
 
-\cventry{2018--2019}{Software Engineer}{\textsc{ELCA}}{Granada}{}{
-	Continuing the tasks for the SecuTix project. During this time I have had the opportunity to develop for various and different parts/modules of the system, and to use different tools such as Hibernate, Spring MVC, SOAP UI, and Selenium and Fitnesse for testing. In addition, we follow SCRUM in our development process and our team is multicultural and we coordinate from different timezones.
-}
+%\subsection{Miscellaneous}
+%\cventry{year--year}{Job title}{Employer}{City}{}{Description}
 
-\cventry{2017--2018}{Software Engineer}{\textsc{Nazaríes IT}}{Granada}{}{
-	Ruby on Rails backend developer for a mobile and web app. Then I joined the SecuTix project (\url{https://www.secutix.com/}) where I worked as a Java backend/API and javascript frontend developer, building new features for the forthcoming Tokyo 2020 Olympic games.
-}
+\clearpage
 
-%------------------------------------------------
+\section{Languages}
+\cvitemwithcomment{Spanish}{Native}{}
+\cvitemwithcomment{English}{C1 (Advanced)}{}
 
-\cventry{2014--2018}{Teacher, collaborator}{Girls Summer Code Campus}{}{University of Granada}{
-	Teacher in a summer campus for girls in which they learn how to program in different platforms, such as Arduino (including Lilypad), Scratch, Raspberry Pi, and AppInventor. They design and develop their own project, to make engineering attractive for them. The first edition of this campus was funded by Google and is carried out by the Open Software Office at the University of Granada.
-}
 
-\cventry{2016--2017}{Speaker}{``Imagine, discover, create''}{Various Primary Schools}{Granada}{
-	Speaker in a series of talks to children in order to encourage them into studying an engineering degree.
-}
+%\section{Computer skills}
+%\cvdoubleitem{category 1}{XXX, YYY, ZZZ}{category 4}{XXX, YYY, ZZZ}
+%\cvdoubleitem{category 2}{XXX, YYY, ZZZ}{category 5}{XXX, YYY, ZZZ}
+%\cvdoubleitem{category 3}{XXX, YYY, ZZZ}{category 6}{XXX, YYY, ZZZ}
+%\cvtripleitem{category 4}{XYZ}{category 5}{XYZ}{category 6}{XYZ}
 
-%------------------------------------------------
+\section{Skill matrix}
+%\cvitem{Skill matrix}{Alternatively, provide a skill matrix to show off your skills}
+%% Skill matrix as an alternative to rate one's skills, computer or other.
 
-\cventry{2016}{Teaching Assistant}{\textit{Zaidín-Vergeles} High School}{Granada}{}{
-	Teaching the following courses:
-	\begin{itemize}
-		\item Databases with OpenOffice, High School Level (Bachillerato).
-		\item Markup Languages, Associate Degree, Computer Systems and Networks speciality (Formaci\'{o}n Profesional).
-	\end{itemize}}
-	
-	%------------------------------------------------
-	
-	\cventry{2012--2015}{Main Researcher}{}{University of Granada}{}{
-		Main researcher inside FP7 European project \textbf{MUSES} (\textit{Multiplatform Usable Endpoint Security}) \url{https://www.musesproject.eu/}.
-		System architecture work package leader, co-designer of the system architecture, developer of the Knowledge Refinement System module, mainly in charge of evolving security rules inside a ``Bring Your Own Device'' environment. Main technologies involved in the project: SQL databases, Java, Continuous Integration with Jenkins, Android.
-	}
-	
-	%------------------------------------------------
-	
-	\cventry{2012}{Intern}{\textsc{Sociedad Española de Montajes Industriales S.L.}}{Granada}{}{Project management and documentation for Ericsson, Huawei, and Nokia Siemens. Also accountant and in charge of customer service.}
-	
-	%------------------------------------------------
-	
-	\cventry{2010--2011}{Accountant Assistant}{DH Servicios Integrales Jurídicos e Inmobiliarios}{Granada}{}{Property administrator assistant, customer service, accountancy, and computer technician.}
-	
-\section{Volunteering and External Projects}
+%% Adjusts width of skill matrix columns.
+%% Usage \setcvskillcolumns[<width>][<factor>][<exp_width>]
+%% <width>, <exp_width> should be lengths smaller than \textwidth, <factor> needs to be between 0 and 1.
+%% Examples:
+% \setcvskillcolumns[5em][][]%    adjust first column. Same as \setcvskillcolumns[5em]
+% \setcvskillcolumns[][0.45][]%   adjust third (skill) column. Same as \setcvskillcolumns[][0.45]
+% \setcvskillcolumns[][][\widthof{``Year''}]%     adjust fourth (years) column.
+% \setcvskillcolumns[][0.45][\widthof{``Year''}]%
+% \setcvskillcolumns[\widthof{``Languag''}][0.48][]
+% \setcvskillcolumns[\widthof{``Languag''}]%
 
-\cventry{2018--2020}{Co-Organiser, CM}{Django Girls}{Málaga}{}{
-	Co-Organiser for this event that will take place along the PyCon ES, which is the biggest Python event in Spain. In the Django Girls workshop we encourage women that have no experience with programming to create their own websites using Django.
-}
+%% Adjusts width of legend columns. Usage \setcvskilllegendcolumns[<width>][<factor>]
+%% <factor> needs to be between 0 and 1. <width> should be a length smaller than \textwidth
+%% Examples:
+% \setcvskilllegendcolumns[][0.45]
+% \setcvskilllegendcolumns[\widthof{``Legend''}][0.45]
+% \setcvskilllegendcolumns[0ex][0.46]% this is useful for the banking style
 
-\cventry{2016--Present}{Co-Founder, Current President}{Yes We Tech}{Málaga-Granada}{}{
-	Founder of the Geek \& Tech Girls organisation, later merged with Yes We Tech, devoted to bring technology and engineering closer to women, by organising meetings, talks, tutorials, discussions, and colaborations with other associations.
-}
+%% Add a legend if you are using \cvskill{<1-5>} command or \cvskillentry
+%% Usage \cvskilllegend[*][<post_padding>][<first_level>][<second_level>][<third_level>][<fourth_level>][<fifth_level>]{<name>}
+% \cvskilllegend % insert default legend without lines
+% \cvskilllegend*{Legend}%  Alternatively add a description string
+%% adjust the legend entries for other languages, here German
+% \cvskilllegend[0.2em][Grundkenntnisse][Grundkenntnisse und eigene Erfahrung in Projekten][Umfangreiche Erfahrung in Projekten][Vertiefte Expertenkenntnisse][Experte\,/\,Spezialist]{Legende}
 
-\cventry{2015--Present}{Volunteer}{Many conferences}{Spain}{}{
-	At YAPC::Europe (Yet Another Perl Conference) in 2015: Chair assistant during the whole conference, organiser of tapas lunch.
-	At PyConES in 2020 ans 2021: Organiser, CM, and chair assistant.
-}
+%% Alternative legend style with the first three skill levels in one column
+%% Usage \cvskillplainlegend[*][<post_padding>][<first_level>][<second_level>][<third_level>][<fourth_level>][<fifth_level>]{<name>}
+% \setcvskilllegendcolumns[][0.6]%  works for classic, casual, banking
+% \setcvskilllegendcolumns[][0.55]%  works better for oldstyle and fancy
+% \cvskillplainlegend{}
+% \cvskillplainlegend[0.2em][Grundkenntnisse][Grundkenntnisse und eigene Erfahrung in Projekten][Umfangreiche Erfahrung in Projekten][Vertiefte Expertenkenntnisse][Experte/Guru]{Legende}
 
-%------------------------------------------------
-	
-	
-	
-\section{Qualification}
+%% Add a head of the skill matrix table with descriptions.
+%% Usage \cvskillhead[<post_padding>][<Level>][<Skill>][<Years>][<Comment>]%
+\cvskillhead[-0.1em]%   this inserts the standard legend in english and adjust padding
+%% Adjust head of the skill matrix for other languages
+% \cvskillhead[0.25em][Level][F\"ahigkeit][Jahre][Bemerkung]
 
-\cvlistitem{Resolute, resourceful, and proactive}
-\cvlistitem{Fluent English, CAE certification (C1)}
-\cvlistitem{Used to attend international meetings, coordinating with different people to deliver a product}
-\cvlistitem{Considerable experience with hackathons, both as an organiser and attendee, and with different topics: videogames, IoT, open data, and open hardware}
-\cvlistitem{Used to huge workloads and committed with deadlines}
-\cvlistitem{Quick learner}
-\cvlistitem{Experience with speaking in public and giving talks}
+%% \cvskillentry[*][<post_padding>]{<skill_cathegory>}{<0-5>}{<skill_name>}{<years_of_experience>}{<comment>}%
+%% Example usages:
+\cvskillentry*{Language:}{4}{JS/TS}{7}{I have been developing with TypeScript for the past 7 years, on most of the projects I was involved.}
+\cvskillentry{}{3}{Python}{4}{I worked into the core part of Eventbrite, as well as into many independent backend services, APIs, and Lambdas.}
+\cvskillentry{}{3}{Java}{7}{I learned to code with Java and I've used it during my time as a researcher at the University, as well as in the SecuTix project at Nazaríes/ELCA.}
+\cvskillentry{}{2}{Kotlin}{1}{As part of my work in Eventbrite Ads, we had to make a new service in Kotlin.}
+\cvskillentry*{Frameworks:}{3}{React}{4}{Used during my time at Eventbrite.}% notice the use of the starred command and the optional
+\cvskillentry{}{2}{React Native}{1.5}{Worked with it while developing for the Eventbrite rebranded app, launched in 2026.}
+\cvskillentry*{Infrastructure:}{3}{AWS}{4}{Experience with monitoring/alarms, S3, CDK, SNS/SQS queues, Kafka, API Gateway, lambda functions, and CI/Releases.}
+\cvskillentry{}{2}{Terraform}{2}{I worked with this IaC for configuring our infrastructure at Eventbrite.}
+\cvskillentry*{Testing:}{4}{Unit testing}{10}{Broad experience with unit tests, TDD, and automated accessibility checks.}
+\cvskillentry{}{4}{Automated testing}{6}{I worked with Cypress and Playwright for end-to-end tests in recent projects.}
+\cvskillentry{}{3}{Load testing}{4}{At Eventbrite, I have conducted load tests with Locust.}
+\cvskillentry*{Databases:}{3}{PostgreSQL}{4}{Wrote queries for monitoring the Ads tracking, as well as checking payouts data, at Eventbrite.}
+\cvskillentry{}{3}{DynamoDB}{4}{Created a DB on AWS to store frequently accessed data on venues at Eventbrite.}
+\cvitem{Legend:}{}
+\cvskilllegend*[1em]{}% adjust post spacing
+%% \cvskill{<0-5>} command
+% \cvitem{\textbackslash{cvskill}:}{Skills can be visually expressed by the \textbackslash{cvskill} command, e.g. \cvskill{2}}
 
+%\section{Interests}
+%\cvitem{hobby 1}{Description}
+%\cvitem{hobby 2}{Description}
+%\cvitem{hobby 3}{Description}
 %
-\section{Technical Experience}
-\subsection{Proficient At}
-\cvline{Languages}{Java, Javascript, LWC}
-\cvline{Other}{MySQL, Git, Redux library, Agile methodologies, Jira, TDD, E2E tests}
-\subsection{Familiar With}
-\cvline{Languages}{Python+Django, Perl, Ruby+RoR, PHP, C++, CSS}
-\cvline{Other}{Salesforce, OKRs, Continuous Integration, Machine Learning, Unity, Unreal Engine}
+%\section{Extra 1}
+%\cvlistitem{Item 1}
+%\cvlistitem{Item 2}
+%\cvlistitem{Item 3. This item is particularly long and therefore normally spans over several lines. Did you notice the indentation when the line wraps?}
+%
+%\section{Extra 2}
+%\cvlistdoubleitem{Item 1}{Item 4}
+%\cvlistdoubleitem{Item 2}{Item 5\cite{book2}}
+%\cvlistdoubleitem{Item 3}{Item 6. Like item 3 in the single column list before, this item is particularly long to wrap over several lines.}
+%
+%\section{References}
+%\begin{cvcolumns}
+%  \cvcolumn{Category 1}{\begin{itemize}\item Person 1\item Person 2\item Person 3\end{itemize}}
+%  \cvcolumn{Category 2}{Amongst others:\begin{itemize}\item Person 1, and\item Person 2\end{itemize}(more upon request)}
+%  \cvcolumn[0.5]{All the rest \& some more}{\textit{That} person, and \textbf{those} also (all available upon request).}
+%\end{cvcolumns}
 
-%----------------------------------------------------------------------------------------
-%	EDUCATION SECTION
-%----------------------------------------------------------------------------------------
+%\section{Technical Experience}
+%\subsection{Proficient At}
+%\cvline{Languages}{Java, Python, Javascript, Typescript, React, React Native, CSS}
+%\cvline{Other}{AWS, MySQL, Git, Redux library, Agile methodologies, Jira, TDD, E2E tests, Continuous Integration}
+%\subsection{Familiar With}
+%\cvline{Languages}{Django, Perl, Ruby+RoR, PHP, C++, LWC}
+%\cvline{Other}{Spring Boot, Salesforce, Machine Learning, Unity, Unreal Engine}
 
-\section{Education}
-
-\cventry{2015--2016}{MS, Teaching Compulsory and Pre-University Secondary Education, Vocational Training and Language Teaching}{Computer Science Specialisation.}{University of Granada}{\textit{9.33/10} -- \textit{2.77/4}}{}  % Arguments not required can be left empty
-\cvline{Dissertation:}{\small A study on the influence of gender factors on student's higher education choice. \textit{9.6/10}}
-\cventry{2013--2014}{MS, Computer and Network Engineering}{Upper Technical School of Computer Science and Telecommunications Engineering}{University of Granada}{\textit{9.285/10} -- \textit{2.9/4}}{}
-\cvline{Dissertation:}{\small Applying Soft Computing Techniques to Corporate Mobile Security Systems. \textit{10/10}}  % Arguments not required can be left empty
-\cventry{2007--2013}{Extra courses}{Home Automation and Environment Intelligence, Perl, Mobile phone platforms for communication and processing, and Computational Engineering.}{Upper Technical School of Computer Science and Telecommunications Engineering}{University of Granada}{}
-\cventry{2004--2012}{BS, Telecommunications Engineer}{}{University of Granada}{\textit{6.807/10}}{}
-\cvline{Dissertation:}{\small Multiplayer System for Open Environments using 3G smartphones. \textit{10/10}}
-
-
-
-
-
-%----------------------------------------------------------------------------------------
-%	AWARDS SECTION
-%----------------------------------------------------------------------------------------
-
+% Publications from a BibTeX file without multibib
+%  for numerical labels: \renewcommand{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}% CONSIDER MERGING WITH PREAMBLE PART
+%  to redefine the heading string ("Publications"): \renewcommand{\refname}{Articles}
 %\nocite{*}
 %\bibliographystyle{plain}
-%\bibliography{publications}
+%\bibliography{publications}                        % 'publications' is the name of a BibTeX file
 
-\section{Publications}
+% Publications from a BibTeX file using the multibib package
+%\section{Publications}
+%\nocitebook{book1,book2}
+%\bibliographystylebook{plain}
+%\bibliographybook{publications}                   % 'publications' is the name of a BibTeX file
+%\nocitemisc{misc1,misc2,misc3}
+%\bibliographystylemisc{plain}
+%\bibliographymisc{publications}                   % 'publications' is the name of a BibTeX file
 
-\cvline{}{9 conference papers, 3 JCR journal papers, and 1 book chapter}
-\cvline{}{Reviewed 1 journal paper}
-\cvline{DBLP:}{\href{http://dblp.uni-trier.de/pers/hd/c/Cuevas:Paloma_de_las}{P. de las Cuevas}}
-
-%----------------------------------------------------------------------------------------
-%	LANGUAGES SECTION
-%----------------------------------------------------------------------------------------
-
-%\section{Languages}
+\clearpage
+%-----       letter       ---------------------------------------------------------
+% recipient data
+%\recipient{Company Recruitment team}{Company, Inc.\\123 somestreet\\some city}
+%\date{January 01, 1984}
+%\subject{Job application}
+%\opening{Dear Sir or Madam,}
+%\closing{Yours faithfully,}
+%\signature{0.9}{signature.png}                     % optional, remove / comment the line if not wanted: first argument goes to \includegraphics > scale
+%\postscript{An optional postscript}                % optional, add a postscript
+%\enclosure[Attached]{curriculum vit\ae{}}          % use an optional argument to use a string other than "Enclosure", or redefine \enclname
+%\makelettertitle
 %
-%%\cvitemwithcomment{Spanish}{Native}{}
-%\cvitemwithcomment{English}{Cambridge English: Advanced (C1)}{2014}
-%\cvitemwithcomment{Italian}{Medium}{Have been living in Rome during 2009--2010 academic year}
-%\cvitemwithcomment{French}{Read: Medium, Spoken: Basic}{}
+%Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis ullamcorper neque sit amet lectus facilisis sed luctus nisl iaculis. Vivamus at neque arcu, sed tempor quam. Curabitur pharetra tincidunt tincidunt. Morbi volutpat feugiat mauris, quis tempor neque vehicula volutpat. Duis tristique justo vel massa fermentum accumsan. Mauris ante elit, feugiat vestibulum tempor eget, eleifend ac ipsum. Donec scelerisque lobortis ipsum eu vestibulum. Pellentesque vel massa at felis accumsan rhoncus.
+%
+%Suspendisse commodo, massa eu congue tincidunt, elit mauris pellentesque orci, cursus tempor odio nisl euismod augue. Aliquam adipiscing nibh ut odio sodales et pulvinar tortor laoreet. Mauris a accumsan ligula. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse vulputate sem vehicula ipsum various nec tempus dui dapibus. Phasellus et est urna, ut auctor erat. Sed tincidunt odio id odio aliquam mattis. Donec sapien nulla, feugiat eget adipiscing sit amet, lacinia ut dolor. Phasellus tincidunt, leo a fringilla consectetur, felis diam aliquam urna, vitae aliquet lectus orci nec velit. Vivamus dapibus various blandit.
+%
+%Duis sit amet magna ante, at sodales diam. Aenean consectetur porta risus et sagittis. Ut interdum, enim various pellentesque tincidunt, magna libero sodales tortor, ut fermentum nunc metus a ante. Vivamus odio leo, tincidunt eu luctus ut, sollicitudin sit amet metus. Nunc sed orci lectus. Ut sodales magna sed velit volutpat sit amet pulvinar diam venenatis.
+%
+%Albert Einstein discovered that $e=mc^2$ in 1905.
+%	
+%\[ e=\lim_{n \to \infty} \left(1+\frac{1}{n}\right)^n \]
+%
+%\makeletterclosing
 
-%----------------------------------------------------------------------------------------
-%	INTERESTS SECTION
-%----------------------------------------------------------------------------------------
-
-\section{Interests and Activities}
-
-\cvline{}{Cooking, Reading, Live Music, Scientific Paper Reading, Traveling, Videogames}
-
-\section{References}
-
-\cvline{}{Available upon request}
-
-%\section{Intereses}
-
-%\renewcommand{\listitemsymbol}{-~} % Changes the symbol used for lists
-
-%\cvlistdoubleitem{Idiomas}{Música}
-%\cvlistdoubleitem{Cocina}{Lectura científica}
-%\cvlistitem{Running}
-
-%----------------------------------------------------------------------------------------
-%	COVER LETTER
-%----------------------------------------------------------------------------------------
-
-% To remove the cover letter, comment out this entire block
-
-% \clearpage
-% 
-% \recipient{HR Department}{Corporation\\123 Pleasant Lane\\12345 City, State} % Letter recipient
-% \date{\today} % Letter date
-% \opening{Dear Sir or Madam,} % Opening greeting
-% \closing{Sincerely yours,} % Closing phrase
-% \enclosure[Attached]{curriculum vit\ae{}} % List of enclosed documents
-% 
-% \makelettertitle % Print letter title
-% 
-% \lipsum[1-3] % Dummy text
-% 
-% \makeletterclosing % Print letter signature
-
-%----------------------------------------------------------------------------------------
-
+%\clearpage\end{CJK*}                              % if you are typesetting your resume in Chinese using CJK; the \clearpage is required for fancyhdr to work correctly with CJK, though it kills the page numbering by making \lastpage undefined
 \end{document}
+
+
+%% end of file `template.tex'.
